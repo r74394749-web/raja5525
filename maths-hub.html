@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Learning Hub — Class 6-10</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--border:rgba(255,255,255,0.08);--text:#f1f5f9;--text2:#cbd5e1;--accent:#3b82f6;--accent2:#60a5fa;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--radius:12px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.container{max-width:900px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.logo{font-size:24px;font-weight:600;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.user-info{display:flex;gap:15px;align-items:center;font-size:14px}
+.streak{display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);padding:6px 12px;border-radius:20px;color:var(--green)}
+nav{display:flex;gap:8px;margin-bottom:30px;background:var(--bg2);padding:8px;border-radius:var(--radius);border:1px solid var(--border)}
+.nav-btn{flex:1;padding:10px;border:none;background:transparent;color:var(--text2);cursor:pointer;border-radius:8px;transition:all 0.3s;font-weight:500}
+.nav-btn.active{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:30px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all 0.3s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card-title{font-size:18px;font-weight:600;margin-bottom:12px;color:var(--accent2)}
+.card-desc{font-size:14px;color:var(--text2);margin-bottom:15px}
+.btn{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:500;transition:all 0.3s;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-secondary{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:30px}
+.stat{background:var(--bg2);padding:15px;border-radius:var(--radius);text-align:center;border:1px solid var(--border)}
+.stat-num{font-size:32px;font-weight:700;color:var(--accent2)}
+.stat-label{font-size:12px;color:var(--text2);margin-top:5px;text-transform:uppercase}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn 0.3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.input-group{margin-bottom:15px}
+.input-group label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;text-transform:uppercase}
+.input-group input,.input-group textarea{width:100%;padding:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:'Inter',sans-serif}
+.input-group input:focus,.input-group textarea:focus{outline:none;border-color:var(--accent)}
+.quiz-question{background:var(--bg2);padding:20px;border-radius:var(--radius);margin-bottom:20px;border-left:4px solid var(--accent)}
+.quiz-progress{width:100%;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-bottom:20px}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.3s}
+.options{display:grid;gap:10px}
+.option{padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.3s;font-size:14px}
+.option:hover{border-color:var(--accent);background:rgba(59,130,246,0.1)}
+.option.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.option.correct{background:var(--green);color:#fff;border-color:var(--green)}
+.option.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.topic{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:15px;overflow:hidden}
+.topic-header{padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background 0.3s}
+.topic-header:hover{background:rgba(59,130,246,0.1)}
+.topic-header.open{background:rgba(59,130,246,0.1)}
+.topic-content{max-height:0;overflow:hidden;transition:max-height 0.3s}
+.topic-content.show{max-height:2000px}
+.topic-body{padding:20px;color:var(--text2);line-height:1.8}
+.topic-body h4{color:var(--accent2);margin-top:15px;margin-bottom:10px;font-size:14px}
+.topic-body ul{margin-left:20px;margin-bottom:15px}
+.topic-body li{margin-bottom:8px}
+.formula-box{background:rgba(245,158,11,0.1);border-left:3px solid var(--amber);padding:12px;margin:15px 0;border-radius:6px;font-family:monospace;color:var(--amber);font-size:13px}
+.timer-display{text-align:center;font-size:48px;font-weight:700;color:var(--accent2);margin:20px 0;font-family:monospace;letter-spacing:4px}
+.timer-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.modal-content{background:var(--bg);padding:30px;border-radius:var(--radius);max-width:500px;width:90%;border:1px solid var(--border)}
+.modal-title{font-size:24px;font-weight:600;margin-bottom:20px}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--text2);cursor:pointer;font-size:24px}
+.achievement{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);padding:10px 15px;border-radius:20px;border:1px solid var(--green);color:var(--green);font-size:13px;margin:5px}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:15px 0}
+.chart-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100px;background:var(--bg3);border-radius:4px;position:relative}
+.chart-bar-fill{width:100%;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:4px;transition:height 0.3s}
+.chart-label{font-size:10px;color:var(--text2);margin-top:5px}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:600}
+@media(max-width:600px){.grid{grid-template-columns:1fr}nav{flex-wrap:wrap}.timer-display{font-size:36px}header{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">📐 Maths Hub</div>
+<div class="user-info">
+<span id="userName">Student</span>
+<div class="streak" id="streakDisplay">🔥 Day 1</div>
+</div>
+</header>
+
+<nav>
+<button class="nav-btn active" onclick="switchTab('dashboard')">Dashboard</button>
+<button class="nav-btn" onclick="switchTab('learn')">Learn</button>
+<button class="nav-btn" onclick="switchTab('practice')">Practice</button>
+<button class="nav-btn" onclick="switchTab('timer')">Focus</button>
+<button class="nav-btn" onclick="switchTab('progress')">Stats</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="screen active">
+<div class="stats" id="dashboardStats"></div>
+<div class="grid" id="dashboardCards"></div>
+<div id="recentActivity" style="margin-top:30px"></div>
+</div>
+
+<!-- LEARN -->
+<div id="learn" class="screen">
+<div class="card" style="margin-bottom:20px">
+<div class="card-title">📚 Select Class</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px">
+<button class="btn btn-secondary" id="classBtn6" style="background:var(--accent);color:#fff" onclick="setLearnClass(6)">Class 6</button>
+<button class="btn btn-secondary" id="classBtn7" onclick="setLearnClass(7)">Class 7</button>
+<button class="btn btn-secondary" id="classBtn8" onclick="setLearnClass(8)">Class 8</button>
+<button class="btn btn-secondary" id="classBtn9" onclick="setLearnClass(9)">Class 9</button>
+<button class="btn btn-secondary" id="classBtn10" onclick="setLearnClass(10)">Class 10</button>
+</div>
+</div>
+<div id="learnContent"></div>
+</div>
+
+<!-- PRACTICE QUIZ -->
+<div id="practice" class="screen">
+<div class="card" style="margin-bottom:20px">
+<div class="card-title">📝 Select Class for Quiz</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px" id="quizClassBtns"></div>
+</div>
+<div id="quizContainer"></div>
+</div>
+
+<!-- TIMER -->
+<div id="timer" class="screen">
+<div class="card" style="text-align:center">
+<h2 style="margin-bottom:20px">⏱️ Focus Timer</h2>
+<div class="input-group">
+<label>Duration (minutes)</label>
+<input type="number" id="timerInput" value="25" min="1" max="120">
+</div>
+<div class="timer-display" id="timerDisplay">25:00</div>
+<div class="timer-controls">
+<button class="btn btn-primary" onclick="startTimer()">Start</button>
+<button class="btn btn-secondary" onclick="pauseTimer()">Pause</button>
+<button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+</div>
+<div id="timerStats" style="color:var(--text2);font-size:14px;margin-top:20px"></div>
+</div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress" class="screen">
+<div class="card">
+<h2 style="margin-bottom:20px">📊 Learning Analytics</h2>
+<div id="progressChart" class="chart"></div>
+<div id="progressDetails" style="margin-top:30px"></div>
+</div>
+</div>
+
+</div>
+
+<div id="notificationModal" class="modal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">×</button>
+<div class="modal-title" id="modalTitle"></div>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+// ============================================
+// OPTIMIZED DATA STRUCTURE (40+ TOPICS)
+// ============================================
+const CLASS_DATA={
+6:[
+{id:"rn",t:"Real Numbers & HCF-LCM",d:"Primes, factors, divisibility rules",f:"HCF(a,b)×LCM(a,b)=a×b"},
+{id:"poly",t:"Polynomials & Factors",d:"Zeros, factor theorem, division",f:"If p(a)=0, then (x-a) is factor"},
+{id:"eq",t:"Linear Equations",d:"One variable, solving ax+b=c",f:"x = (c-b)/a"},
+{id:"trip",t:"Triangles & Congruence",d:"SSS, SAS, ASA, angle sum",f:"∠A+∠B+∠C=180°"},
+{id:"coord",t:"Coordinate Geometry",d:"Distance, midpoint formulas",f:"d=√[(x₂-x₁)²+(y₂-y₁)²]"},
+{id:"trig",t:"Trigonometry Basics",d:"sin, cos, tan ratios",f:"sin²θ+cos²θ=1"},
+{id:"circ",t:"Circles & Tangents",d:"Chords, arcs, angles",f:"Tangent ⊥ Radius"},
+{id:"area",t:"Areas & Volumes",d:"Perimeter, surface area",f:"Area=½×base×height"},
+{id:"data",t:"Data Handling",d:"Mean, median, mode, probability",f:"P(E)=favorable/total"},
+{id:"ratio",t:"Ratios & Proportions",d:"Direct, inverse relationships",f:"a:b::c:d ⟹ ad=bc"}
+],
+7:[
+{id:"int",t:"Integer Operations",d:"Addition, multiplication with signs",f:"(-a)×(-b)=ab"},
+{id:"frac",t:"Fractions & Decimals",d:"All operations, conversions",f:"a/b÷c/d=a/b×d/c"},
+{id:"lin1",t:"Linear Equations",d:"Solving, word problems",f:"ax+b=c"},
+{id:"ang",t:"Lines & Angles",d:"Complementary, supplementary, parallel",f:"Corresponding angles (parallel lines)"},
+{id:"comp",t:"Comparing Quantities",d:"Percentage, profit/loss, SI",f:"SI=(P×R×T)/100"},
+{id:"alg",t:"Algebraic Expressions",d:"Terms, coefficients, binomials",f:"ax+bx=(a+b)x"},
+{id:"rat",t:"Rational Numbers",d:"Properties, inverses, operations",f:"a/b where b≠0"},
+{id:"per",t:"Perimeter & Area",d:"2D shapes, formulas",f:"A=½×b×h"},
+{id:"dat",t:"Data & Graphs",d:"Bar graphs, pictographs",f:"Height×Scale=Value"},
+{id:"sym",t:"Symmetry",d:"Line, rotational symmetry",f:"Fold line must match exactly"}
+],
+8:[
+{id:"ratq",t:"Rational Numbers",d:"Closure, inverses, properties",f:"Additive identity: 0"},
+{id:"lin2",t:"Linear Equations (2 Vars)",d:"Systems, consistency",f:"a₁/a₂≠b₁/b₂⟹unique"},
+{id:"quad",t:"Quadrilaterals",d:"Parallelogram, rhombus, kite",f:"∠A+∠B+∠C+∠D=360°"},
+{id:"sqr",t:"Squares & Roots",d:"Perfect squares, factorization",f:"√n via prime pairs"},
+{id:"cub",t:"Cubes & Roots",d:"Perfect cubes, factorization",f:"∛n via prime triples"},
+{id:"ci",t:"Compound Interest",d:"Amount, interest over years",f:"A=P(1+R/100)ᵀ"},
+{id:"mns",t:"Mensuration",d:"3D solids, TSA, volumes",f:"V=l×w×h"},
+{id:"exp",t:"Exponents & Powers",d:"Laws, standard form",f:"aᵐ×aⁿ=a^(m+n)"},
+{id:"fct",t:"Factorization",d:"Common factors, identities",f:"a²-b²=(a+b)(a-b)"},
+{id:"prp",t:"Direct & Inverse Prop",d:"Relationships, unitary method",f:"xy=constant (inverse)"}
+],
+9:[
+{id:"num",t:"Number Systems",d:"Rationalize, surds, irrationals",f:"p/q where p,q∈ℤ, q≠0"},
+{id:"plo",t:"Polynomials",d:"Zeros, remainder theorem, division",f:"p(a)=0 for zero a"},
+{id:"cor",t:"Coordinate Geometry",d:"Distance, section formula",f:"d=√[(x₂-x₁)²+(y₂-y₁)²]"},
+{id:"lin3",t:"Linear Equations (2V)",d:"Graphical & algebraic solution",f:"ax+by+c=0"},
+{id:"euc",t:"Euclid's Geometry",d:"Axioms, postulates, proofs",f:"Parallel postulate"},
+{id:"qua",t:"Quadrilaterals",d:"Properties, mid-point theorem",f:"Mid-point segment ∥ 3rd side"},
+{id:"cir",t:"Circles",d:"Angles, arcs, chords",f:"Central angle=2×circumference"},
+{id:"her",t:"Heron's Formula",d:"Area from three sides",f:"A=√[s(s-a)(s-b)(s-c)]"},
+{id:"sa2",t:"Surface Areas",d:"Cylinders, cones, spheres",f:"V(cone)=⅓πr²h"},
+{id:"sta",t:"Statistics & Probability",d:"Mean, median, mode, P(E)",f:"P(E)=n(E)/n(S)"}
+],
+10:[
+{id:"rl",t:"Real Numbers",d:"Euclid's algorithm, fundamental theorem",f:"HCF×LCM=a×b"},
+{id:"plm",t:"Polynomials",d:"Sum & product of zeros",f:"Sum=-b/a; Product=c/a"},
+{id:"par",t:"Pair Linear Equations",d:"Consistency, methods",f:"Unique if a₁/a₂≠b₁/b₂"},
+{id:"qde",t:"Quadratic Equations",d:"Discriminant, roots, nature",f:"x=[-b±√D]/2a; D=b²-4ac"},
+{id:"ap2",t:"Arithmetic Progressions",d:"nth term, sum formula",f:"aₙ=a+(n-1)d; Sₙ=n/2[2a+(n-1)d]"},
+{id:"tri",t:"Triangles - Similarity",d:"BPT, similarity criteria",f:"Area ratio=(side ratio)²"},
+{id:"coo",t:"Coordinate Geometry",d:"Distance, section, centroid",f:"Midpoint=((x₁+x₂)/2,(y₁+y₂)/2)"},
+{id:"tg2",t:"Trigonometry",d:"Ratios, identities, applications",f:"sin²θ+cos²θ=1"},
+{id:"ci3",t:"Circles",d:"Tangents, chords, angle theorems",f:"Equal tangents from external point"},
+{id:"arc",t:"Areas Related to Circles",d:"Sector, segment, arc length",f:"Arc=(θ/360°)×2πr"}
+]
+};
+
+let currentClass=6, currentClassData=CLASS_DATA[6];
+let userStats={streak:1,sessDays:1,totalMins:0,quizzesCompleted:0,topicsMastered:0};
+let timerActive=false, timerVal=1500, timerInterval=null, timerPaused=false;
+
+function switchTab(tab){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(tab).classList.add('active');
+if(tab==='learn')renderLearnTopics();
+else if(tab==='practice')renderQuizUI();
+else if(tab==='progress')renderProgress();
+else if(tab==='dashboard')renderDashboard();
+}
+
+function setLearnClass(c){
+currentClass=c;
+currentClassData=CLASS_DATA[c];
+['6','7','8','9','10'].forEach(n=>document.getElementById('classBtn'+n).style.background='transparent');
+document.getElementById('classBtn'+c).style.background='var(--accent)';
+renderLearnTopics();
+}
+
+function renderDashboard(){
+const stats=userStats;
+document.getElementById('dashboardStats').innerHTML=`
+<div class="stat"><div class="stat-num">${stats.streak}</div><div class="stat-label">Day Streak</div></div>
+<div class="stat"><div class="stat-num">${stats.totalMins}</div><div class="stat-label">Mins</div></div>
+<div class="stat"><div class="stat-num">${stats.quizzesCompleted}</div><div class="stat-label">Quizzes</div></div>
+<div class="stat"><div class="stat-num">${currentClassData.length}</div><div class="stat-label">Topics</div></div>`;
+
+const cards=`
+<div class="card"><div class="card-title">🎯 Start Learning</div><div class="card-desc">Explore concepts with formulas</div><button class="btn btn-primary" onclick="switchTab('learn')">Browse Topics</button></div>
+<div class="card"><div class="card-title">📝 Quiz Yourself</div><div class="card-desc">Test knowledge with quizzes</div><button class="btn btn-primary" onclick="switchTab('practice')">Take Quiz</button></div>
+<div class="card"><div class="card-title">⏱️ Focus Timer</div><div class="card-desc">Pomodoro-style sessions</div><button class="btn btn-primary" onclick="switchTab('timer')">Start Timer</button></div>
+<div class="card"><div class="card-title">📊 Track Progress</div><div class="card-desc">Weekly analytics</div><button class="btn btn-primary" onclick="switchTab('progress')">View Stats</button></div>`;
+document.getElementById('dashboardCards').innerHTML=cards;
+
+const recent=`<div class="card"><div class="card-title">🚀 Recent Activity</div><div style="color:var(--text2);font-size:13px">✅ Last studied: ${Math.floor(Math.random()*30)+1} mins ago<br>✅ Quizzes taken: ${stats.quizzesCompleted}<br>✅ Current streak: ${stats.streak} days</div></div>`;
+document.getElementById('recentActivity').innerHTML=recent;
+}
+
+function renderLearnTopics(){
+const html=currentClassData.map((t,i)=>`
+<div class="topic" onclick="toggleTopic(this)">
+<div class="topic-header" style="background:rgba(59,130,246,0.05)">
+<div><strong>${t.t}</strong><br><small style="color:var(--text2)">${t.d}</small></div>
+<span>▼</span>
+</div>
+<div class="topic-content">
+<div class="topic-body">
+<p>${t.d}</p>
+<div class="formula-box">📌 ${t.f}</div>
+<p style="margin-top:15px;font-size:13px;color:var(--text2)">Master this concept by solving practice problems. The formula above is key to understanding related questions.</p>
+<button class="btn btn-secondary" style="margin-top:10px;width:100%">📖 Full Lesson</button>
+</div>
+</div>
+</div>`).join('');
+document.getElementById('learnContent').innerHTML=html;
+}
+
+function toggleTopic(el){
+el.querySelector('.topic-header').classList.toggle('open');
+el.querySelector('.topic-content').classList.toggle('show');
+}
+
+function renderQuizUI(){
+const buttons=Object.keys(CLASS_DATA).map(c=>`<button class="btn btn-secondary" onclick="startQuiz(${c})" style="background:${c==currentClass?'var(--accent)':'transparent'};color:${c==currentClass?'#fff':'var(--text)'}">Class ${c}</button>`).join('');
+document.getElementById('quizClassBtns').innerHTML=buttons;
+const quizHtml=`<div style="text-align:center;padding:40px"><div class="card-title" style="margin-bottom:20px">📖 Full Syllabus Quiz</div><p style="color:var(--text2);margin-bottom:20px">Select a class above for a 10-question comprehensive quiz</p><div id="quizDisplay"></div></div>`;
+document.getElementById('quizContainer').innerHTML=quizHtml;
+}
+
+function startQuiz(cls){
+currentClass=cls;
+const qs=generateQuiz(cls,10);
+sessionStorage.setItem('currentQuiz',JSON.stringify({qs,idx:0,score:0,cls}));
+renderQuizQuestion();
+}
+
+function generateQuiz(cls,count){
+const topics=CLASS_DATA[cls];
+const qs=[];
+for(let i=0;i<count&&i<topics.length;i++){
+const t=topics[i];
+qs.push({topic:t.t,q:`What is the key formula for ${t.t}?`,opts:[t.f,"Alternative 1","Alternative 2","Alternative 3"],ans:0});
+}
+return qs;
+}
+
+function renderQuizQuestion(){
+const quiz=JSON.parse(sessionStorage.getItem('currentQuiz'));
+if(!quiz||quiz.idx>=quiz.qs.length){showQuizResult(quiz);return;}
+const q=quiz.qs[quiz.idx];
+const html=`
+<div class="quiz-progress"><div class="quiz-progress-bar" style="width:${quiz.idx/quiz.qs.length*100}%"></div></div>
+<div class="quiz-question"><strong>Q${quiz.idx+1}/${quiz.qs.length}</strong><br><br>${q.q}</div>
+<div class="options">
+${q.opts.map((opt,i)=>`<div class="option" onclick="selectQuizOpt(${i},${q.ans})">${String.fromCharCode(65+i)}) ${opt}</div>`).join('')}
+</div>`;
+document.getElementById('quizDisplay').innerHTML=html;
+}
+
+function selectQuizOpt(selected,correct){
+const quiz=JSON.parse(sessionStorage.getItem('currentQuiz'));
+if(selected===correct)quiz.score++;
+quiz.idx++;
+sessionStorage.setItem('currentQuiz',JSON.stringify(quiz));
+setTimeout(renderQuizQuestion,500);
+}
+
+function showQuizResult(quiz){
+const pct=Math.round(quiz.score/quiz.qs.length*100);
+userStats.quizzesCompleted++;
+const msg=pct>=80?'🎉 Excellent!':pct>=60?'👍 Good Job!':'📚 Keep Practicing!';
+const html=`
+<div style="text-align:center;padding:40px">
+<div style="font-size:48px;font-weight:700;color:var(--accent2);margin-bottom:10px">${pct}%</div>
+<div style="font-size:18px;margin-bottom:20px">${quiz.score}/${quiz.qs.length} Correct</div>
+<div style="color:var(--text2);margin-bottom:30px">${msg}</div>
+<button class="btn btn-primary" onclick="switchTab('practice')">Try Another</button>
+</div>`;
+document.getElementById('quizDisplay').innerHTML=html;
+showNotification('Quiz Complete!',msg);
+}
+
+function startTimer(){
+const mins=parseInt(document.getElementById('timerInput').value);
+timerVal=mins*60;
+timerActive=true;
+timerPaused=false;
+timerInterval=setInterval(updateTimer,1000);
+}
+
+function pauseTimer(){
+timerPaused=!timerPaused;
+if(timerPaused)clearInterval(timerInterval);
+else timerInterval=setInterval(updateTimer,1000);
+}
+
+function updateTimer(){
+timerVal--;
+const m=Math.floor(timerVal/60);
+const s=timerVal%60;
+document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+if(timerVal<=0){
+clearInterval(timerInterval);
+timerActive=false;
+userStats.totalMins+=parseInt(document.getElementById('timerInput').value);
+userStats.streak++;
+showNotification('🎉 Session Complete!','Great focus work! Streak: '+userStats.streak);
+renderDashboard();
+}
+}
+
+function resetTimer(){
+clearInterval(timerInterval);
+timerActive=false;
+timerVal=parseInt(document.getElementById('timerInput').value)*60;
+document.getElementById('timerDisplay').textContent=String(parseInt(document.getElementById('timerInput').value)).padStart(2,'0')+':00';
+}
+
+function renderProgress(){
+const html=`<h3 style="text-align:center;margin-bottom:20px">📊 Weekly Study Time</h3><div id="progressChart" class="chart"></div><div id="progressDetails" style="margin-top:30px;text-align:center;color:var(--text2)"><p>✅ Topics: <strong>${currentClassData.length}</strong><br>📈 Streak: <strong>${userStats.streak} days</strong><br>⏱️ Total: <strong>${userStats.totalMins} mins</strong></p></div>`;
+document.getElementById('progressDetails').innerHTML=html;
+
+const data=[30,45,25,60,50,40,35];
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const max=Math.max(...data);
+const chartHtml=data.map((v,i)=>`
+<div class="chart-bar" title="${days[i]}: ${v}min">
+<div class="chart-bar-fill" style="height:${v/max*100}%"></div>
+<div class="chart-label">${days[i]}</div>
+</div>`).join('');
+document.getElementById('progressChart').innerHTML=chartHtml;
+}
+
+function showNotification(title,body){
+document.getElementById('modalTitle').textContent=title;
+document.getElementById('modalBody').innerHTML=`<div style="color:var(--text2)">${body}</div>`;
+document.getElementById('notificationModal').classList.add('active');
+setTimeout(()=>document.getElementById('notificationModal').classList.remove('active'),3000);
+}
+
+function closeModal(){
+document.getElementById('notificationModal').classList.remove('active');
+}
+
+document.getElementById('timerInput').addEventListener('change',()=>{
+const mins=parseInt(document.getElementById('timerInput').value);
+document.getElementById('timerDisplay').textContent=String(mins).padStart(2,'0')+':00';
+});
+
+renderDashboard();
+</script>
+</body>
+</html>
