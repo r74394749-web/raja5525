@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Practice Hub — Demo</title>
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/todo.css" />
 </head>
 <body>
   <header>
@@ -13,6 +14,7 @@
     <nav>
       <button id="btnSubjects">Subjects</button>
       <button id="btnPractice">Practice</button>
+      <button id="btnTodo">To-Do</button>
       <button id="btnLogin">Login / Register</button>
       <button id="btnProfile" style="display:none">Profile</button>
     </nav>
@@ -27,6 +29,29 @@
     <section id="subjects" style="display:none"></section>
 
     <section id="practice" style="display:none"></section>
+
+    <section id="todo" style="display:none">
+      <h3>To-Do List</h3>
+      <div class="todo-app">
+        <form id="todoForm" class="todo-form">
+          <input id="todoInput" placeholder="Add a new task" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="todo-controls">
+          <div class="filters">
+            <button data-filter="all" class="active">All</button>
+            <button data-filter="active">Active</button>
+            <button data-filter="completed">Completed</button>
+          </div>
+          <button id="clearCompleted">Clear completed</button>
+        </div>
+
+        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+        <p id="todoHelp" class="muted">Tasks are saved in your browser (localStorage).</p>
+      </div>
+    </section>
 
     <section id="auth" style="display:none">
       <h3>Login</h3>
@@ -55,5 +80,6 @@
   </footer>
 
   <script src="/app.js"></script>
+  <script src="/todo.js"></script>
 </body>
 </html>

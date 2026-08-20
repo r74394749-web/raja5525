@@ -1,0 +1,14 @@
+/* Simple styles for the To-Do app */
+.todo-app{max-width:720px}
+.todo-form{display:flex;gap:8px;margin-bottom:12px}
+.todo-form input{flex:1;padding:8px;border-radius:6px;border:1px solid #ddd}
+.todo-form button{padding:8px 12px;border-radius:6px;border:0;background:#10b981;color:#fff}
+.todo-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.filters button{background:transparent;border:0;padding:6px 8px;border-radius:6px;cursor:pointer}
+.filters button.active{background:#2563eb;color:#fff}
+.todo-list{list-style:none;padding:0;margin:0}
+.todo-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #eee;border-radius:6px;margin-bottom:6px}
+.todo-item .title{flex:1}
+.todo-item.completed .title{text-decoration:line-through;color:#6b7280}
+.todo-item button{background:transparent;border:0;cursor:pointer;color:#374151}
+.muted{color:#6b7280;font-size:13px}

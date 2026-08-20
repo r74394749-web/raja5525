@@ -68,33 +68,42 @@ async function showProfile(){
   else { $('#profileContent').innerText = 'Could not load profile'; }
 }
 
-function hideAll(){ ['#home','#subjects','#practice','#auth','#profile'].forEach(s=>{ const el=$(s); if(el) el.style.display='none' }); }
+function hideAll(){ ['#home','#subjects','#practice','#auth','#profile','#todo'].forEach(s=>{ const el=document.querySelector(s); if(el) el.style.display='none' }); }
 
 // Navigation
-$('#btnSubjects').onclick = async ()=>{ hideAll(); $('#subjects').style.display='block'; await showSubjects(); }
-$('#btnPractice').onclick = async ()=>{ hideAll(); $('#practice').style.display='block'; await showPractice(); }
-$('#btnLogin').onclick = ()=>{ hideAll(); $('#auth').style.display='block'; }
-$('#btnProfile').onclick = ()=>{ hideAll(); $('#profile').style.display='block'; showProfile(); }
+$('#btnSubjects').onclick = async ()=>{ hideAll(); document.querySelector('#subjects').style.display='block'; await showSubjects(); }
+$('#btnPractice').onclick = async ()=>{ hideAll(); document.querySelector('#practice').style.display='block'; await showPractice(); }
+$('#btnTodo').onclick = ()=>{ hideAll(); document.querySelector('#todo').style.display='block'; }
+$('#btnLogin').onclick = ()=>{ hideAll(); document.querySelector('#auth').style.display='block'; }
+$('#btnProfile').onclick = ()=>{ hideAll(); document.querySelector('#profile').style.display='block'; showProfile(); }
 
 // Login / Register forms
-$('#loginForm').onsubmit = async (e)=>{
-  e.preventDefault();
-  const data = { email: e.target.email.value, password: e.target.password.value };
-  const res = await api.post('/api/auth/login', data);
-  if(res.token){ setToken(res.token); $('#authMessage').innerText = 'Logged in'; $('#btnProfile').style.display = 'inline-block'; }
-  else { $('#authMessage').innerText = res.error || 'Login failed'; }
-}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
 
-$('#registerForm').onsubmit = async (e)=>{
-  e.preventDefault();
-  const data = { name: e.target.name.value, email: e.target.email.value, password: e.target.password.value };
-  const res = await api.post('/api/auth/register', data);
-  if(res.token){ setToken(res.token); $('#authMessage').innerText = 'Registered and logged in'; $('#btnProfile').style.display = 'inline-block'; }
-  else { $('#authMessage').innerText = res.error || 'Register failed'; }
-}
+  if(loginForm){
+    loginForm.onsubmit = async (e)=>{
+      e.preventDefault();
+      const data = { email: e.target.email.value, password: e.target.password.value };
+      const res = await api.post('/api/auth/login', data);
+      if(res.token){ setToken(res.token); document.getElementById('authMessage').innerText = 'Logged in'; document.getElementById('btnProfile').style.display = 'inline-block'; }
+      else { document.getElementById('authMessage').innerText = res.error || 'Login failed'; }
+    }
+  }
 
-// On load
-if(getToken()) $('#btnProfile').style.display = 'inline-block';
+  if(registerForm){
+    registerForm.onsubmit = async (e)=>{
+      e.preventDefault();
+      const data = { name: e.target.name.value, email: e.target.email.value, password: e.target.password.value };
+      const res = await api.post('/api/auth/register', data);
+      if(res.token){ setToken(res.token); document.getElementById('authMessage').innerText = 'Registered and logged in'; document.getElementById('btnProfile').style.display = 'inline-block'; }
+      else { document.getElementById('authMessage').innerText = res.error || 'Register failed'; }
+    }
+  }
 
-// Start at home
-hideAll(); $('#home').style.display = 'block';
+  if(getToken()) document.getElementById('btnProfile').style.display = 'inline-block';
+
+  // Start at home
+  hideAll(); document.querySelector('#home').style.display = 'block';
+});
